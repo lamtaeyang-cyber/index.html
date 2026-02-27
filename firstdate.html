@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>First Date</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #ffb3d9);
+      text-align: center;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+    h1 {
+      color: #d6336c;
+      font-size: 32px;
+      animation: pulse 2s infinite;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      box-shadow: 0 0 15px #ff99cc;
+    }
+    #no {
+      background-color: #999;
+      color: white;
+    }
+    #message {
+      margin-top: 40px;
+      font-size: 24px;
+      color: #d6336c;
+      font-weight: bold;
+      animation: fadeIn 2s ease forwards;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      color: red;
+      animation: float 3s linear forwards;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hi Pa~~~ mai chị đi chơi với e nhéê</h1>
+  <div>
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 🙈</button>
+  </div>
+  <div id="message"></div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const message = document.getElementById('message');
+
+    noBtn.addEventListener('click', () => {
+      let currentSize = parseInt(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (currentSize + 10) + "px";
+      yesBtn.style.padding = (currentSize + 10) + "px " + (currentSize + 20) + "px";
+    });
+
+    yesBtn.addEventListener('click', () => {
+      message.textContent = "Okiii, vậy mai chị chỉ cần xinh đẹp thui, em chuẩn bị hết rùiii 💖✨";
+      for (let i = 0; i < 20; i++) {
+        createHeart();
+      }
+    });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
